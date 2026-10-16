@@ -69,3 +69,13 @@ table {
     gap: 6px;
     margin-bottom: 16px;
 }
+
+.form-field input,
+.form-field select {
+    font: inherit;
+    padding: 10px;
+    background-color: #322B38;
+    color: #D6A6F2;
+    border: 1px solid #97B832;
+    border-radius: 6px;
+}

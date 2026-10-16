@@ -29,14 +29,16 @@
             <label for="subscription-name">Service name</label>
             <input type="text" id="subscription-name" name="subscription_name" required>
             </div>
+
             <div class="form-field">
             <label for="category-dropdown">Category</label>
-            <select name="Category" id="category-dropdown">
+            <select name="Category" id="category-dropdown" required>
+                <option value=""selected disabled></option>
+                <option value="Gaming">Gaming</option>
                 <option value="Video-Streaming">Video Streaming</option>
                 <option value="Music-Streaming">Music Streaming</option>
                 <option value="Fitness-Wellness">Fitness & Wellness</option>
                 <option value="Software-Productivity">Software & Productivity</option>
-                <option value="Gaming">Gaming</option>
                 <option value="Learning-Education">Learning & Education</option>
             </select>
             </div>
@@ -49,7 +51,8 @@
 
             <div class="form-field">
             <label for="frequency-dropbox">Frequency</label>
-            <select name="Frequency" id="frequency-dropbox">
+            <select name="Frequency" id="frequency-dropbox" required>
+                <option value=""selected disabled></option>
                 <option value="Weekly">Weekly</option>
                 <option value="Monthly">Monthly</option>
                 <option value="Yearly">Yearly</option>
@@ -58,7 +61,8 @@
 
             <div class="form-field">
             <label for="Importance-dropbox">Importance</label>
-            <select name="Importance" id="Importance-dropbox">
+            <select name="Importance" id="Importance-dropbox" required>
+                <option value="" selected disabled></option>
                 <option value="5">Essential</option>
                 <option value="4">Important</option>
                 <option value="3">Slightly Important</option>
