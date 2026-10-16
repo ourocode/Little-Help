@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>Little Help</title>
     <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
 </head>
 
 <body>
@@ -19,11 +20,11 @@
         <h2>Subscription Tracker</h2>
 
         <div class="tracker-controls">
-        <button type="button">Add Subscription +</button>
+        <button type="button" id="add-subscription-button">Add Subscription +</button>
         <p>Monthly equivalent total: <span id="monthly-total">0.00</span> AED</p>
         </div>
 
-        <form id="subscription-form">
+        <form id="subscription-form" hidden>
 
             <div class="form-field">
             <label for="subscription-name">Service name</label>
