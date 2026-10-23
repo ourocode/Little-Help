@@ -33,7 +33,7 @@ nav a {
         margin-top: 24px;
     }
 
-.table-container {
+.tableContainer {
     overflow-x: auto;
 }
 th {
@@ -55,7 +55,7 @@ table {
     width: 100%;
 }
 
-.tracker-controls {
+.trackerControls {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -63,15 +63,15 @@ table {
     flex-wrap: wrap;
 }
 
-.form-field {
+.formField {
     display: flex;
     flex-direction: column;
     gap: 6px;
     margin-bottom: 16px;
 }
 
-.form-field input,
-.form-field select {
+.formField input,
+.formField select {
     font: inherit;
     padding: 10px;
     background-color: #322B38;

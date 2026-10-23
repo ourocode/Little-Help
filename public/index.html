@@ -19,50 +19,50 @@
     <main>
         <h2>Subscription Tracker</h2>
 
-        <div class="tracker-controls">
-        <button type="button" id="add-subscription-button">Add Subscription +</button>
-        <p>Monthly equivalent total: <span id="monthly-total">0.00</span> AED</p>
+        <div class="trackerControls">
+        <button type="button" id="addSubscriptionButton">Add Subscription +</button>
+        <p>Monthly equivalent total: <span id="monthlyTotal">0.00</span> AED</p>
         </div>
 
-        <form id="subscription-form" hidden>
+        <form id="subscriptionForm" hidden>
 
-            <div class="form-field">
-            <label for="subscription-name">Service name</label>
-            <input type="text" id="subscription-name" name="subscription_name" required>
+            <div class="formField">
+            <label for="subscriptionName">Service name</label>
+            <input type="text" id="subscriptionName" name="subscriptionName" required>
             </div>
 
-            <div class="form-field">
-            <label for="category-dropdown">Category</label>
-            <select name="Category" id="category-dropdown" required>
+            <div class="formField">
+            <label for="categoryDropdownSelection">Category</label>
+            <select name="category" id="categoryDropdownSelection" required>
                 <option value=""selected disabled></option>
-                <option value="Gaming">Gaming</option>
-                <option value="Video-Streaming">Video Streaming</option>
-                <option value="Music-Streaming">Music Streaming</option>
-                <option value="Fitness-Wellness">Fitness & Wellness</option>
-                <option value="Software-Productivity">Software & Productivity</option>
-                <option value="Learning-Education">Learning & Education</option>
+                <option value="gaming">Gaming</option>
+                <option value="videoStreaming">Video Streaming</option>
+                <option value="musicStreaming">Music Streaming</option>
+                <option value="fitnessWellness">Fitness & Wellness</option>
+                <option value="softwareProductivity">Software & Productivity</option>
+                <option value="learningEducation">Learning & Education</option>
             </select>
             </div>
 
-            <div class="form-field">
+            <div class="formField">
             <label for="cost">Cost(AED)</label>
-            <input type="number" id="cost" name="amount_per_payment"
+            <input type="number" id="cost" name="amountPerPayment"
                    min="0.01" step="0.01" required>
             </div>
 
-            <div class="form-field">
-            <label for="frequency-dropbox">Frequency</label>
-            <select name="Frequency" id="frequency-dropbox" required>
+            <div class="formField">
+            <label for="frequencyDropbox">Frequency</label>
+            <select name="frequency" id="frequencyDropbox" required>
                 <option value=""selected disabled></option>
-                <option value="Weekly">Weekly</option>
-                <option value="Monthly">Monthly</option>
-                <option value="Yearly">Yearly</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+                <option value="yearly">Yearly</option>
             </select>
             </div>
 
-            <div class="form-field">
-            <label for="Importance-dropbox">Importance</label>
-            <select name="Importance" id="Importance-dropbox" required>
+            <div class="formField">
+            <label for="ImportanceDropbox">Importance</label>
+            <select name="importance" id="ImportanceDropbox" required>
                 <option value="" selected disabled></option>
                 <option value="5">Essential</option>
                 <option value="4">Important</option>
@@ -72,17 +72,17 @@
             </select>
             </div>
 
-            <div class="form-field">
-            <label for="start-date">Start date</label>
-            <input type="date" id="start-date" name="start_date" required>
+            <div class="formField">
+            <label for="startDate">Start date</label>
+            <input type="date" id="startDate" name="startDate" required>
             </div>
 
             <button type="submit">Save subscription</button>
-            <button type="button" id="cancel-subscription-button">Cancel</button>
+            <button type="button" id="cancelSubscriptionButton">Cancel</button>
 
         </form>
 
-        <div class="table-container">
+        <div class="tableContainer">
             <table>
             <thead>
                 <tr>
