@@ -1,6 +1,7 @@
 const addSubscriptionButton = document.getElementById("addSubscriptionButton");
 const subscriptionForm = document.getElementById("subscriptionForm");
 const cancelSubscriptionButton = document.getElementById("cancelSubscriptionButton");
+const categoryDropdown = document.getElementById("categoryDropdownSelection");
 
 addSubscriptionButton.addEventListener("click", function () {
     subscriptionForm.hidden = false;
@@ -24,8 +25,30 @@ subscriptionForm.addEventListener("submit", function (event) {
     };
 
     console.log(subscription);
-
-
-
-
 });
+
+async function loadCategories() {
+    try {
+        const response = await fetch("/api/categories");
+
+        if (!response.ok) {
+            throw new Error("Could not load categories");
+        }
+
+        const categories = await response.json();
+
+        categoryDropdown.length = 1;
+
+        for (const category of categories) {
+            const option = document.createElement("option");
+            option.value = category.category;
+            option.textContent = category.categoryLabel;
+            categoryDropdown.appendChild(option);
+        }
+    } catch (error) {
+        console.error("Could not load categories:", error);
+    }
+}
+
+loadCategories();
+
