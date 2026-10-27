@@ -11,7 +11,7 @@ cancelSubscriptionButton.addEventListener("click", function () {
     subscriptionForm.hidden = true;
 })
 
-subscriptionForm.addEventListener("submit", function (event) {
+subscriptionForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const formData = new FormData(subscriptionForm);
@@ -24,7 +24,28 @@ subscriptionForm.addEventListener("submit", function (event) {
         startDate: formData.get("startDate")
     };
 
-    console.log(subscription);
+    try {
+        const response = await fetch("/api/subscriptions", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(subscription)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Could not save subscription.");
+        }
+
+        alert("Subscription saved.");
+        subscriptionForm.reset();
+        subscriptionForm.hidden = true;
+    } catch (error) {
+        console.error("Could not save subscription:", error);
+        alert(error.message);
+    }
 });
 
 async function loadCategories() {
