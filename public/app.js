@@ -3,6 +3,9 @@ const subscriptionForm = document.getElementById("subscriptionForm");
 const cancelSubscriptionButton = document.getElementById("cancelSubscriptionButton");
 const categoryDropdown = document.getElementById("categoryDropdownSelection");
 const subscriptionsBody = document.getElementById("subscriptionsBody");
+const monthlyTotal = document.getElementById("monthlyTotal");
+
+
 addSubscriptionButton.addEventListener("click", function () {
     subscriptionForm.hidden = false;
 });
@@ -43,7 +46,7 @@ subscriptionForm.addEventListener("submit", async function (event) {
         subscriptionForm.reset();
         subscriptionForm.hidden = true;
         await loadSubscriptions();
-        
+
     } catch (error) {
         console.error("Could not save subscription:", error);
         alert(error.message);
@@ -84,6 +87,22 @@ async function loadSubscriptions() {
         }
 
         const subscriptions = await response.json();
+
+        let total = 0;
+
+        for (const subscription of subscriptions) {
+            const amount = Number(subscription.amountPerPayment);
+
+            if (subscription.frequency === "monthly") {
+                total += amount;
+            } else if (subscription.frequency === "yearly") {
+                total += amount / 12;
+            } else if (subscription.frequency === "weekly") {
+                total += amount * 52 / 12;
+            }
+        }
+
+        monthlyTotal.textContent = total.toFixed(2);
 
         subscriptionsBody.replaceChildren();
 
