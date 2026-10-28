@@ -36,7 +36,8 @@ nav a {
 .tableContainer {
     overflow-x: auto;
 }
-th {
+th,
+td {
     padding: 12px;
     text-align: left;
 }

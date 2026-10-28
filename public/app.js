@@ -2,7 +2,7 @@ const addSubscriptionButton = document.getElementById("addSubscriptionButton");
 const subscriptionForm = document.getElementById("subscriptionForm");
 const cancelSubscriptionButton = document.getElementById("cancelSubscriptionButton");
 const categoryDropdown = document.getElementById("categoryDropdownSelection");
-
+const subscriptionsBody = document.getElementById("subscriptionsBody");
 addSubscriptionButton.addEventListener("click", function () {
     subscriptionForm.hidden = false;
 });
@@ -42,6 +42,8 @@ subscriptionForm.addEventListener("submit", async function (event) {
         alert("Subscription saved.");
         subscriptionForm.reset();
         subscriptionForm.hidden = true;
+        await loadSubscriptions();
+        
     } catch (error) {
         console.error("Could not save subscription:", error);
         alert(error.message);
@@ -73,3 +75,43 @@ async function loadCategories() {
 
 loadCategories();
 
+async function loadSubscriptions() {
+    try {
+        const response = await fetch("/api/subscriptions");
+
+        if (!response.ok) {
+            throw new Error("Could not load subscriptions.");
+        }
+
+        const subscriptions = await response.json();
+
+        subscriptionsBody.replaceChildren();
+
+        for (const subscription of subscriptions) {
+            const row = document.createElement("tr");
+
+            const values = [
+                subscription.subscriptionName,
+                subscription.categoryLabel,
+                Number(subscription.amountPerPayment).toFixed(2),
+                subscription.frequency,
+                subscription.importance,
+                subscription.startDate,
+                subscription.divertToInvestment ? "Yes" : "No"
+            ];
+
+            for (const value of values) {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            }
+
+            subscriptionsBody.appendChild(row);
+        }
+    } catch (error) {
+        console.error("Could not load subscriptions:", error);
+        alert("Could not load subscriptions. Please refresh to try again.");
+    }
+}
+
+loadSubscriptions();

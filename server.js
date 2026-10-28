@@ -106,6 +106,32 @@ app.post("/api/subscriptions", async function (req, res) {
     }
 });
 
+app.get("/api/subscriptions", async function (req, res) {
+    try {
+        const result = await pool.query(`
+            SELECT
+                s."subscriptionId",
+                s."subscriptionName",
+                c."categoryLabel",
+                s."amountPerPayment",
+                s.frequency,
+                s.importance,
+                to_char(s."startDate", 'YYYY-MM-DD') AS "startDate",
+                s."divertToInvestment"
+            FROM subscriptions AS s
+            JOIN categories AS c
+                ON s."categoryId" = c."categoryId"
+            ORDER BY s."subscriptionId"
+        `);
+
+        res.json(result.rows);
+    } catch (error) {
+        console.error("Could not load subscriptions:", error);
+        res.status(500).json({
+            error: "Could not load subscriptions."
+        });
+    }
+});
 app.listen(3000, function () {
     console.log("Server running at http://localhost:3000");
 })
