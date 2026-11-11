@@ -1,9 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Use UTF-8 character encoding so text and symbols display correctly. -->
     <meta charset="UTF-8">
+    <!-- Set the page title shown in the browser tab. -->
     <title>Little Help</title>
+    <!-- Load the CSS file that controls the page's appearance. -->
     <link rel="stylesheet" href="/styles.css">
+    <!-- Download app.js and defer running it until the HTML has been parsed. -->
     <script src="/app.js" defer></script>
 </head>
 
@@ -11,39 +15,47 @@
     <header>
         <h1>Little Help</h1>
     </header>
+    <!-- Navigation links to the application's pages. -->
     <nav>
         <a href="/">Subscription Tracker</a>
         <a href="/payments.html">Payment History</a>
         <a href="/visualizer.html">Visualizer</a>
     </nav>
+    <!-- Main content of the Subscription Tracker page. -->
     <main>
         <h2>Subscription Tracker</h2>
-
+        <!-- Group the Add button and monthly total so CSS can arrange them together.
+             JavaScript handles the button click and updates the monthlyTotal span. -->
         <div class="trackerControls">
         <button type="button" id="addSubscriptionButton">Add Subscription +</button>
         <p>Monthly equivalent total: <span id="monthlyTotal">0.00</span> AED</p>
         </div>
-
+        <!-- Start with the form hidden. JavaScript shows it when Add is clicked. -->
         <form id="subscriptionForm" hidden>
-
+            <!-- Each formField groups a label and its control for consistent styling.
+                 A label's "for" matches the control's "id".
+                 The control's "name" is the key used when reading it with FormData. -->
             <div class="formField">
             <label for="subscriptionName">Service name</label>
             <input type="text" id="subscriptionName" name="subscriptionName" required>
             </div>
-
+            <!-- JavaScript loads category options from the server.
+                 The blank, selected disabled option makes the user choose a category. -->
             <div class="formField">
             <label for="categoryDropdownSelection">Category</label>
             <select name="category" id="categoryDropdownSelection" required>
                 <option value=""selected disabled></option>
             </select>
             </div>
-
+            <!-- The cost of one payment in AED.
+                 min prevents values below 0.01; step allows increments of 0.01.
+                 FormData reads this value as text, so JavaScript converts it to a number. -->
             <div class="formField">
             <label for="cost">Cost(AED)</label>
             <input type="number" id="cost" name="amountPerPayment"
                    min="0.01" step="0.01" required>
             </div>
-
+            <!-- The frequency is used to calculate the monthly equivalent cost. -->
             <div class="formField">
             <label for="frequencyDropbox">Frequency</label>
             <select name="frequency" id="frequencyDropbox" required>
@@ -53,7 +65,8 @@
                 <option value="yearly">Yearly</option>
             </select>
             </div>
-
+            <!-- Importance labels collecting values from 1 to 5.
+                 JavaScript converts the selected value from text into a number. -->
             <div class="formField">
             <label for="ImportanceDropbox">Importance</label>
             <select name="importance" id="ImportanceDropbox" required>
@@ -65,19 +78,21 @@
                 <option value="1">Why Am I Paying For This?</option>
             </select>
             </div>
-
+            <!-- Collect the subscription's start date. Required field, cannot be skipped. -->
             <div class="formField">
             <label for="startDate">Start date</label>
             <input type="date" id="startDate" name="startDate" required>
             </div>
-
+            <!-- Submit triggers form validation and the JavaScript submit handler. -->
             <button type="submit">Save subscription</button>
             <button type="button" id="cancelSubscriptionButton">Cancel</button>
 
         </form>
-
+        <!-- Wrap the subscription table so its surrounding layout can be styled. -->
         <div class="tableContainer">
             <table>
+                <!-- Table headings - tr defines a row, and th defines a heading cell.
+     scope="col" identifies each heading as a label for its column. -->
             <thead>
                 <tr>
                     <th scope="col">Service</th>
@@ -89,6 +104,8 @@
                     <th scope="col">Divert to Investment</th>
                 </tr>
             </thead>
+                <!-- JavaScript fills this initially empty table body with saved subscriptions.
+     Each subscription becomes a row/tr containing data cells/td. -->
                 <tbody id="subscriptionsBody">
                 </tbody>
 
