@@ -1,3 +1,6 @@
+-- Populate the categories table with the application's categories.
+-- Run this after creating the categories table.
+-- categoryId is omitted because PostgreSQL generates it automatically.
 INSERT INTO categories (category, "categoryLabel")
 VALUES
     ('videoStreaming', 'Video Streaming'),
