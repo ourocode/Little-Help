@@ -158,17 +158,26 @@ async function loadSubscriptions() {
                 subscription.frequency,
                 subscription.importance,
                 subscription.startDate,
-                subscription.divertToInvestment ? "Yes" : "No"
+
             ];
             // Create a table cell for each value and put it inside the row.
             // textContent displays the value as text rather than interpreting it as HTML.
             for (const value of values) {
+
                 const cell = document.createElement("td");
                 cell.textContent = value;
                 row.appendChild(cell);
             }
+            // Create a checkbox inside a table cell, then add that cell to the row.
+            const diversionCell = document.createElement("td");
+            let checkBox = document.createElement("input");
+            checkBox.type = "checkbox";
+            diversionCell.appendChild(checkBox);
+            row.appendChild(diversionCell);
+
             // Put the completed row inside the table body so it appears on the page.
             subscriptionsBody.appendChild(row);
+
         }
     // If loading or displaying subscriptions fails, log details in the browser console and show the user a message.
     } catch (error) {
