@@ -172,6 +172,37 @@ async function loadSubscriptions() {
             const diversionCell = document.createElement("td");
             let checkBox = document.createElement("input");
             checkBox.type = "checkbox";
+            checkBox.checked = subscription.divertToInvestment;
+
+            checkBox.addEventListener("change", async function () {
+                try {
+                    const subscriptionUrl = "/api/subscriptions/" + subscription.subscriptionId;
+
+                    const response = await fetch(subscriptionUrl, {
+                        method: "PATCH",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            divertToInvestment: checkBox.checked
+                        })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error("Saving Diversion Failed.");
+                    }
+
+                    // Remember the successfully saved choice in the browser.
+                    subscription.divertToInvestment = checkBox.checked;
+                } catch (error) {
+                    console.log(error);
+                    alert(error.message);
+
+                    // Restore the previous choice if saving failed.
+                    checkBox.checked = subscription.divertToInvestment;
+                }
+            });
+
             diversionCell.appendChild(checkBox);
             row.appendChild(diversionCell);
 
