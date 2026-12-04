@@ -219,6 +219,30 @@ app.patch("/api/subscriptions/:subscriptionId", async function (req, res) {
         }
     });
 
+app.get("/api/payments", async function (req, res) {
+    try {
+        const result = await pool.query(`
+            SELECT
+                subscriptions."subscriptionName",
+                payments."amountPerPayment",
+                to_char (payments."paymentDate", 'YYYY-MM-DD') as "paymentDate",
+                categories."categoryLabel"
+            FROM subscriptions
+            JOIN payments
+                ON payments."subscriptionId" = subscriptions."subscriptionId"
+            JOIN categories
+                ON categories."categoryId" = subscriptions."categoryId";
+        `);
+
+        res.json(result.rows);
+    } catch (error) {
+        console.error("Could not load payments:", error);
+        res.status(500).json({
+            error: "Could not load payments."
+        });
+    }
+});
+
 // Start accepting browser requests on port 3000.
 // Print this message once the server is listening; it does not open the browser.
 app.listen(3000, function () {

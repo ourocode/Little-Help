@@ -27,3 +27,10 @@ CREATE TABLE subscriptions (
                                 -- New subscriptions default to FALSE.
                                "divertToInvestment" BOOLEAN NOT NULL DEFAULT FALSE
 );
+
+CREATE TABLE payments (
+    "paymentId" INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    "subscriptionId" INTEGER NOT NULL REFERENCES subscriptions("subscriptionId"),
+    "amountPerPayment" NUMERIC (10,2) NOT NULL CHECK ("amountPerPayment" > 0),
+    "paymentDate" DATE NOT NULL
+);
