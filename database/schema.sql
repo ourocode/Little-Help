@@ -27,7 +27,7 @@ CREATE TABLE subscriptions (
                                 -- New subscriptions default to FALSE.
                                "divertToInvestment" BOOLEAN NOT NULL DEFAULT FALSE
 );
-
+-- Record individual subscription payments with their date and amount paid.
 CREATE TABLE payments (
     "paymentId" INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     "subscriptionId" INTEGER NOT NULL REFERENCES subscriptions("subscriptionId"),

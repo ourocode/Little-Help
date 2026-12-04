@@ -219,6 +219,7 @@ app.patch("/api/subscriptions/:subscriptionId", async function (req, res) {
         }
     });
 
+// Return payment history with subscription names and category labels.
 app.get("/api/payments", async function (req, res) {
     try {
         const result = await pool.query(`
