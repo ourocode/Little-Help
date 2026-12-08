@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <title>Payment History - Little Help</title>
     <link rel="stylesheet" href="/styles.css">
+    <!-- Load payment history after the HTML has been parsed. -->
+    <script src="/payments.js" defer></script>
 </head>
 <body>
     <header>
@@ -15,11 +17,11 @@
         <a href="/visualizer.html">Visualizer</a>
     </nav>
     <main>
+        <h2> Payment History </h2>
         <div class="tableContainer">
             <!-- Payment history table: headings are defined here,
             and JavaScript will fill paymentsBody with records from the API. -->
             <table>
-                <caption>Payment History</caption>
                 <thead>
                     <tr>
                         <th scope="col">Subscription</th>
