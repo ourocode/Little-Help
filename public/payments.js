@@ -30,6 +30,9 @@ async function loadPayments() {
 
             paymentsBody.appendChild(row);
         }
+
+        new DataTable("#paymentsTable");
+
     } catch (error) {
         console.error("Could not load payments:", error);
         alert("Could not load payments. Please refresh to try again.");

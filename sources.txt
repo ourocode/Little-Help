@@ -1,0 +1,13 @@
+Project reference notes
+
+DataTables — Installation
+URL: https://datatables.net/manual/core/installation
+Accessed: 8 December 2026
+Purpose: Instructions for loading DataTables JavaScript and CSS for payment history search, sorting and pagination.
+JavaScript file referenced: https://cdn.datatables.net/3.1.6/js/dataTables.js
+
+MDN Web Docs — JavaScript learning module
+URL: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting
+Reference recorded: 8 December 2026
+Purpose: Learning JavaScript fundamentals for the project.
+Selected by the user as the reference for their JavaScript learning.

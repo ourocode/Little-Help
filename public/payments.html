@@ -3,9 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <title>Payment History - Little Help</title>
+    <link rel="stylesheet" href="https://cdn.datatables.net/3.1.6/css/dataTables.dataTables.css">
     <link rel="stylesheet" href="/styles.css">
     <!-- Load payment history after the HTML has been parsed. -->
+    <script src="https://cdn.datatables.net/3.1.6/js/dataTables.js" defer></script>
     <script src="/payments.js" defer></script>
+
 </head>
 <body>
     <header>
@@ -21,7 +24,7 @@
         <div class="tableContainer">
             <!-- Payment history table: headings are defined here,
             and JavaScript will fill paymentsBody with records from the API. -->
-            <table>
+            <table id="paymentsTable">
                 <thead>
                     <tr>
                         <th scope="col">Subscription</th>
