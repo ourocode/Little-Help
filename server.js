@@ -244,6 +244,28 @@ app.get("/api/payments", async function (req, res) {
     }
 });
 
+app.get("/api/spending-by-category", async function (req, res) {
+    try {
+        const result = await pool.query(`
+            SELECT categories."categoryLabel",
+                   SUM(payments."amountPerPayment") AS "totalPaid"
+            FROM payments
+            JOIN subscriptions
+                ON payments."subscriptionId" = subscriptions."subscriptionId"
+            JOIN categories
+                ON categories."categoryId" = subscriptions."categoryId"
+            GROUP BY categories."categoryLabel";
+        `);
+
+        res.json(result.rows);
+    } catch (error) {
+        console.error("Could not load spending by category:", error);
+        res.status(500).json({
+            error: "Could not load spending by category."
+        });
+    }
+});
+
 // Start accepting browser requests on port 3000.
 // Print this message once the server is listening; it does not open the browser.
 app.listen(3000, function () {
