@@ -11,3 +11,8 @@ URL: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripti
 Reference recorded: 8 December 2026
 Purpose: Learning JavaScript fundamentals for the project.
 Selected by the user as the reference for their JavaScript learning.
+
+Chart.js — Getting Started
+URL: https://www.chartjs.org/docs/latest/getting-started/
+Accessed: 9 December 2026
+Purpose: Loading Chart.js and learning how to draw a category spending chart on an HTML canvas.
