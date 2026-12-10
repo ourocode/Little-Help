@@ -266,6 +266,25 @@ app.get("/api/spending-by-category", async function (req, res) {
     }
 });
 
+app.get("/api/spending-by-month", async function (req, res) {
+    try {
+        const result = await pool.query(`
+            SELECT TO_CHAR("paymentDate", 'YYYY-MM') AS "month",
+                   SUM("amountPerPayment")           AS "totalPaid"
+            FROM payments
+            GROUP BY TO_CHAR("paymentDate", 'YYYY-MM')
+            ORDER BY "month";
+        `);
+
+        res.json(result.rows);
+    } catch (error) {
+        console.error("Could not load spending by month.", error);
+        res.status(500).json({
+            error: "Could not load spending by month"
+        });
+    }
+});
+
 // Start accepting browser requests on port 3000.
 // Print this message once the server is listening; it does not open the browser.
 app.listen(3000, function () {
