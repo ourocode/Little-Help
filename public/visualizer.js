@@ -11,6 +11,13 @@ async function loadCategorySpending() {
         }
         const categorySpending = await response.json();
 
+        if (categorySpending.length === 0) {
+            document.getElementById("categorySpendingMessage").textContent =
+                "No payments recorded yet.";
+            categorySpendingChart.hidden = true;
+            return;
+        }
+
         const labels = [];
         const amounts = [];
 
@@ -27,7 +34,14 @@ async function loadCategorySpending() {
                     {
                         label: "Total paid (AED)",
                         data: amounts,
-                        backgroundColor:"#97B832"
+                        backgroundColor: [
+                            "#97B832", // Green
+                            "#D6A6F2", // Lavender
+                            "#79B8AD", // Soft teal
+                            "#D59AB5", // Mauve pink
+                            "#C9BA78", // Muted gold
+                            "#9DA6DB"  // Periwinkle
+                        ]
                     }
                 ]
 
@@ -46,6 +60,13 @@ async function loadMonthlySpending() {
             throw new Error("Could not load monthly spending.");
         }
         const monthlySpending = await response.json();
+
+        if (monthlySpending.length === 0) {
+            document.getElementById("monthlySpendingMessage").textContent =
+                "No payments recorded yet.";
+            monthlySpendingChart.hidden = true;
+            return;
+        }
 
         const labels = [];
         const amounts = [];
