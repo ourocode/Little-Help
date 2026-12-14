@@ -1,0 +1,61 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="C5RBs43oDa-KdzZeNtuy" name="Page-1">
+    <mxGraphModel dx="887" dy="589" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="WIyWlLk6GJQsqaUBKTNV-0" />
+        <mxCell id="WIyWlLk6GJQsqaUBKTNV-1" parent="WIyWlLk6GJQsqaUBKTNV-0" />
+        <mxCell id="NY5YLY5Pg0fkcj4UilT9-30" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="159.99999999999977" y="120" as="sourcePoint" />
+            <mxPoint x="305" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NY5YLY5Pg0fkcj4UilT9-0" parent="WIyWlLk6GJQsqaUBKTNV-1" style="whiteSpace=wrap;html=1;" value="&lt;b&gt;Front-End&lt;/b&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;HTML, CSS, JavaScript, DataTables.js, Chart.js&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="150" x="10" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="NY5YLY5Pg0fkcj4UilT9-7" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="NY5YLY5Pg0fkcj4UilT9-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="NY5YLY5Pg0fkcj4UilT9-0" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="230" y="140" />
+              <mxPoint x="230" y="140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NY5YLY5Pg0fkcj4UilT9-8" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="119.05000000000001" />
+              <mxPoint x="560" y="119.05000000000001" />
+            </Array>
+            <mxPoint x="470" y="119.05000000000001" as="sourcePoint" />
+            <mxPoint x="634" y="119.05000000000001" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NY5YLY5Pg0fkcj4UilT9-1" parent="WIyWlLk6GJQsqaUBKTNV-1" style="whiteSpace=wrap;html=1;" value="&lt;b&gt;Backend&lt;/b&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Node.js + Express&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="165" x="305" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="NY5YLY5Pg0fkcj4UilT9-4" parent="WIyWlLk6GJQsqaUBKTNV-1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" value="&lt;b&gt;Database&lt;/b&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;PostgreSQL&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="136" x="634" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="NY5YLY5Pg0fkcj4UilT9-13" parent="WIyWlLk6GJQsqaUBKTNV-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="SQL queries" vertex="1">
+          <mxGeometry height="30" width="126" x="497" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="NY5YLY5Pg0fkcj4UilT9-14" parent="WIyWlLk6GJQsqaUBKTNV-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Query results" vertex="1">
+          <mxGeometry height="30" width="80" x="520" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="NY5YLY5Pg0fkcj4UilT9-40" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0;exitDx=0;exitDy=32.5;exitPerimeter=0;entryX=1.007;entryY=0.329;entryDx=0;entryDy=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="634" y="140" as="sourcePoint" />
+            <mxPoint x="471.155" y="140.4000000000001" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NY5YLY5Pg0fkcj4UilT9-42" parent="WIyWlLk6GJQsqaUBKTNV-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="HTTP request" vertex="1">
+          <mxGeometry height="30" width="80" x="192" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="NY5YLY5Pg0fkcj4UilT9-43" parent="WIyWlLk6GJQsqaUBKTNV-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="JSON response" vertex="1">
+          <mxGeometry height="30" width="90" x="187" y="140" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
